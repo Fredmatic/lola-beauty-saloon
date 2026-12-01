@@ -95,7 +95,7 @@ customerPhone.addEventListener("input", function () {
 // SETUP: get a free access key at https://web3forms.com (use faithlola@gmail.com),
 // then paste it below. Every booking will then be emailed to you automatically,
 // without the customer having to press send in WhatsApp.
-const WEB3FORMS_KEY = "PASTE_YOUR_ACCESS_KEY_HERE";
+const WEB3FORMS_KEY = "50294735-4092-4a3c-ae9c-79b3662243a7";
 
 function buildWhatsAppURL(booking) {
     const message = `Hello Lola Beauty Salon!
