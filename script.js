@@ -111,7 +111,7 @@ Time: ${booking.time}`;
 }
 
 async function sendBooking(booking) {
-    if (WEB3FORMS_KEY === "Pa6be0283-dfc7-4000-989d-53f4e6af20c8") return false;
+    if (WEB3FORMS_KEY === "50294735-4092-4a3c-ae9c-79b3662243a7") return false;
 
     try {
         const response = await fetch("https://api.web3forms.com/submit", {
