@@ -130,6 +130,13 @@ async function sendBooking(booking) {
             })
         });
         const data = await response.json();
+
+        console.log("Web3Forms response:", data);
+
+        if (!data.success) {
+            alert("Booking error: " + (data.message || "Unknown error"));
+        }
+
         return data.success === true;
     } catch (error) {
         return false;
