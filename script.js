@@ -30,9 +30,9 @@ function todayString() {
 }
 
 function networkIdentify(phone) {
-    if (/^07[678]/.test(phone)) return "MTN";
-    if (/^07[045]/.test(phone)) return "Airtel";
-    if (/^079/.test(phone)) return "Africell";
+    if (/^07[6789]/.test(phone)) return "MTN";
+    if (/^07[0345]/.test(phone)) return "Airtel";
+    if (/^072/.test(phone)) return "Savvana";
     return "";
 }
 
