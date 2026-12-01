@@ -110,13 +110,15 @@ Time: ${booking.time}`;
     return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
 }
 
-async function sendBooking(booking) {
-    if (WEB3FORMS_KEY === "50294735-4092-4a3c-ae9c-79b3662243a7") return false;
 
+async function sendBooking(booking) {
     try {
         const response = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
             body: JSON.stringify({
                 access_key: WEB3FORMS_KEY,
                 subject: "New booking: " + booking.service + " - " + booking.name,
@@ -129,19 +131,25 @@ async function sendBooking(booking) {
                 message: "New booking request from the website."
             })
         });
+
         const data = await response.json();
 
         console.log("Web3Forms response:", data);
 
-        if (!data.success) {
+        if (!response.ok || !data.success) {
             alert("Booking error: " + (data.message || "Unknown error"));
+            return false;
         }
 
-        return data.success === true;
+        return true;
+
     } catch (error) {
+        console.error("Booking submission failed:", error);
+        alert("Could not connect. Please try again.");
         return false;
     }
 }
+
 
 function addLine(parent, label, value) {
     const p = document.createElement("p");
