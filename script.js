@@ -4,6 +4,7 @@ const closeModal = document.getElementById("closeModal");
 const bookingFormView = document.getElementById("bookingFormView");
 const bookingForm = document.getElementById("bookingForm");
 const customerName = document.getElementById("customerName");
+const customerEmail = document.getElementById("customerEmail");
 const customerPhone = document.getElementById("customerPhone");
 const selectedService = document.getElementById("service");
 const bookingDate = document.getElementById("bookingDate");
@@ -97,6 +98,37 @@ customerPhone.addEventListener("input", function () {
 // without the customer having to press send in WhatsApp.
 const WEB3FORMS_KEY = "50294735-4092-4a3c-ae9c-79b3662243a7";
 
+// CUSTOMER CONFIRMATION EMAIL (optional, free EmailJS plan works on static sites).
+// Setup steps are in email/README.txt. Leave these empty to switch the feature off.
+const EMAILJS_PUBLIC_KEY = "";
+const EMAILJS_SERVICE_ID = "";
+const EMAILJS_TEMPLATE_ID = "";
+
+async function sendCustomerEmail(booking) {
+    if (!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) return;
+    try {
+        await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                service_id: EMAILJS_SERVICE_ID,
+                template_id: EMAILJS_TEMPLATE_ID,
+                user_id: EMAILJS_PUBLIC_KEY,
+                template_params: {
+                    to_email: booking.email,
+                    to_name: booking.name,
+                    service: booking.service,
+                    date: booking.date,
+                    time: booking.time,
+                    phone: booking.phone
+                }
+            })
+        });
+    } catch (error) {
+        console.error("Confirmation email failed:", error);
+    }
+}
+
 function buildWhatsAppURL(booking) {
     const message = `Hello Lola Beauty Salon!
 
@@ -169,7 +201,7 @@ function showConfirmation(booking, sent) {
 
     const intro = document.createElement("p");
     intro.textContent = sent
-        ? "Thank you, " + booking.name + ". We will contact you on " + booking.phone + " to confirm your appointment."
+        ? "Thank you, " + booking.name + ". We will contact you on " + booking.phone + " to confirm your appointment." + (booking.email && EMAILJS_PUBLIC_KEY ? " A confirmation email is on its way to " + booking.email + "." : "")
         : "Thank you, " + booking.name + ". Please tap the button below and press send in WhatsApp to complete your booking.";
     confirmation.appendChild(intro);
 
@@ -202,6 +234,7 @@ bookingForm.addEventListener("submit", async function (event) {
     const booking = {
         name: customerName.value.trim(),
         phone: customerPhone.value.trim(),
+        email: customerEmail.value.trim(),
         service: selectedService.value,
         date: bookingDate.value,
         time: bookingTime.value
@@ -225,6 +258,7 @@ bookingForm.addEventListener("submit", async function (event) {
     submitButton.textContent = "Sending...";
 
     const sent = await sendBooking(booking);
+    if (sent && booking.email) sendCustomerEmail(booking);
 
     submitButton.disabled = false;
     submitButton.textContent = "Confirm Booking";
@@ -274,39 +308,41 @@ window.addEventListener("load", function () {
     }, 1800);
 });
 
-// const form = document.getElementById('form');
-// const submitBtn = form.querySelector('button[type="submit"]');
+/* ---------- Gallery filter + lightbox ---------- */
 
-// form.addEventListener('submit', async (e) => {
-//     e.preventDefault();
+const chips = document.querySelectorAll(".chip");
+const galleryItems = document.querySelectorAll(".g-item");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCap = document.getElementById("lightboxCap");
 
-//     const formData = new FormData(form);
-//     formData.append("access_key", "a6be0283-dfc7-4000-989d-53f4e6af20c8");
+chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.classList.toggle("active", c === chip); });
+        galleryItems.forEach(function (item) {
+            item.classList.toggle("off", chip.dataset.filter !== "all" && item.dataset.cat !== chip.dataset.filter);
+        });
+    });
+});
 
-//     const originalText = submitBtn.textContent;
+function closeLightbox() {
+    lightbox.classList.remove("open");
+}
 
-//     submitBtn.textContent = "Sending...";
-//     submitBtn.disabled = true;
+galleryItems.forEach(function (item) {
+    item.addEventListener("click", function () {
+        const img = item.querySelector("img");
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCap.textContent = item.querySelector("span").textContent;
+        lightbox.classList.add("open");
+    });
+});
 
-//     try {
-//         const response = await fetch("https://api.web3forms.com/submit", {
-//             method: "POST",
-//             body: formData
-//         });
+lightbox.addEventListener("click", function (event) {
+    if (event.target !== lightboxImg) closeLightbox();
+});
 
-//         const data = await response.json();
-
-//         if (response.ok) {
-//             alert("Success! Your message has been sent.");
-//             form.reset();
-//         } else {
-//             alert("Error: " + data.message);
-//         }
-
-//     } catch (error) {
-//         alert("Something went wrong. Please try again.");
-//     } finally {
-//         submitBtn.textContent = originalText;
-//         submitBtn.disabled = false;
-//     }
-// });
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeLightbox();
+});
