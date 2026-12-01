@@ -4,13 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lola Beauty Saloon</title>
+    <meta name="description"
+        content="Lola Beauty Salon in Uganda: French curls, knotless braids, cornrows and more. Book your appointment on WhatsApp.">
+    <title>Lola Beauty Salon</title>
+    <link rel="icon" href="images/lola.png">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div id="loader">
+        <img src="images/lola.png" alt="Lola Beauty Salon logo">
+        <p>Welcome to Lola Beauty Salon</p>
+        <div class="loading-dots">
+            <span>.</span>
+            <span>.</span>
+            <span>.</span>
+        </div>
+    </div>
+
     <header class="header">
-        <h2>LOLA BEAUTY SALOON</h2>
+        <div class="brand">
+            <img src="images/lola.png" alt="Lola Beauty Salon logo">
+            <h2>LOLA BEAUTY SALON</h2>
+        </div>
 
         <nav>
             <a href="#home">Home</a>
@@ -19,96 +35,222 @@
             <a href="#contact">Contacts</a>
         </nav>
     </header>
+
     <main>
         <section class="hero" id="home">
-            <h2>Welcome to Lola Beauty Saloon</h2>
+            <h1>Where Beauty Meets Confidence</h1>
             <p>Beauty, care and confidence.</p>
-            <button class="submit" id="bookAppointment">
-                Book an Appointment
-            </button>
+            <button type="button" id="bookAppointment">Book an Appointment</button>
         </section>
 
         <section class="services" id="services">
-            <h1>Services</h1>
-            <p>Discover beauty and confidence at Lola Beauty Saloon.<br> We offer professional beauty services tailored
-                to
-                your style, helping you look beautiful, feel confident and enjoy every moment.</p>
-            <div class="service-container">
-                <div class="service-card">
-                    <h3>Hair styling</h3>
-                    <p>Professional hair styling to match your looks.</p>
-                    <p>UGX 30,000</p>
-                    <button type="button" data-service="Hair Styling">Book Now</button>
-                </div>
-                <div class="service-card">
-                    <h3>Hair treatment</h3>
-                    <p>We deal with only Professional hair treatment that heal your looks.</p>
-                    <p>UGX 50,000</p>
-                    <button type="button" data-service="Hair Treatment">Book Now</button>
-                </div>
-                <div class="service-card">
-                    <h3>Makeup</h3>
-                    <p>Our professional makeup services enhance your natural beauty.</p>
-                    <p>UGX 100,000</p>
-                    <button type="button" data-service="Makeup">Book Now</button>
-                </div>
-                <div class="service-card">
-                    <h3>Manicure</h3>
-                    <p>Our professional manicure services enhance your natural beauty.</p>
-                    <p>UGX 150,000</p>
-                    <button type="button" data-service="Manicure">Book Now</button>
-                </div>
-            </div>
+            <h2>Services</h2>
+            <p>Discover beauty and confidence at Lola Beauty Salon.<br> We offer professional beauty services tailored
+                to your style, helping you look beautiful, feel confident and enjoy every moment.</p>
 
+            <div class="service-container">
+
+                <div class="service-card">
+                    <a href="https://www.tiktok.com/@faithlorah/video/7713165918054026504" target="_blank"
+                        rel="noopener noreferrer">
+                        <img src="images/french curls.jpeg" alt="French Curls" loading="lazy">
+                    </a>
+                    <h3>French Curls</h3>
+                    <p>Beautiful, elegant curls that give your hair a stylish and glamorous finish.</p>
+                    <p class="price">UGX 100,000</p>
+                    <button type="button" data-service="French Curls">Book Now</button>
+                </div>
+
+                <div class="service-card">
+                    <a href="https://www.tiktok.com/@faithlorah/video/7712768781830999304" target="_blank"
+                        rel="noopener noreferrer">
+                        <img src="images/stich conrows.png" alt="Stitch Cornrows" loading="lazy">
+                    </a>
+                    <h3>Stitch Cornrows</h3>
+                    <p>Beautifully crafted cornrows featuring creative stitch-shaped patterns.</p>
+                    <p class="price">UGX 120,000</p>
+                    <button type="button" data-service="Stitch Cornrows">Book Now</button>
+                </div>
+
+                <div class="service-card">
+                    <a href="https://www.tiktok.com/@faithlorah/video/7713103005033221394" target="_blank"
+                        rel="noopener noreferrer">
+                        <img src="images/knotless braids.jpeg" alt="Knotless Braids" loading="lazy">
+                    </a>
+                    <h3>Knotless Braids</h3>
+                    <p>Lightweight, neat and natural-looking braids designed for a beautiful finish.</p>
+                    <p class="price">UGX 100,000</p>
+                    <button type="button" data-service="Knotless Braids">Book Now</button>
+                </div>
+
+                <div class="service-card">
+                    <a href="https://www.tiktok.com/@faithlorah/video/7713542305826770194" target="_blank"
+                        rel="noopener noreferrer">
+                        <img src="images/min braids.jpeg" alt="Mini Braids" loading="lazy">
+                    </a>
+                    <h3>Mini Braids</h3>
+                    <p>Small, beautifully detailed braids for a neat and elegant hairstyle.</p>
+                    <p class="price">UGX 150,000</p>
+                    <button type="button" data-service="Mini Braids">Book Now</button>
+                </div>
+
+                <div class="service-card">
+                    <a href="https://www.tiktok.com/@faithlorah/video/7714260146758733063" target="_blank"
+                        rel="noopener noreferrer">
+                        <img src="images/puff-conrolls.jpeg" alt="Puff Cornrows" loading="lazy">
+                    </a>
+                    <h3>Puff Cornrows</h3>
+                    <p>A stylish combination of neat cornrows and beautiful puff detailing.</p>
+                    <p class="price">UGX 150,000</p>
+                    <button type="button" data-service="Puff Cornrows">Book Now</button>
+                </div>
+
+                <div class="service-card">
+                    <a href="https://www.tiktok.com/@faithlorah/video/7657939425699155218" target="_blank"
+                        rel="noopener noreferrer">
+                        <img src="images/strait-back conrolls.jpeg" alt="Straight-Back Cornrows" loading="lazy">
+                    </a>
+                    <h3>Straight-Back Cornrows</h3>
+                    <p>Classic, neatly braided straight-back cornrows for a clean and timeless look.</p>
+                    <p class="price">UGX 130,000</p>
+                    <button type="button" data-service="Straight-Back Cornrows">Book Now</button>
+                </div>
+
+            </div>
         </section>
+
         <section class="about" id="about">
-            <h1>About Us</h1>
+            <h2>About Us</h2>
             <p>
-                Lola Beauty Saloon is dedicated to helping you look beautiful
-                and feel confident.<br> We provide professional beauty services
-                in a welcoming and comfortable environment.<br>
-                Our goal is to give every customer quality care,
-                excellent service and a beautiful experience.
+                At Lola Beauty Salon, we believe every woman deserves
+                to look beautiful and feel confident. We are passionate
+                about creating beautiful hairstyles that match your
+                personality and style.
+
+                Our goal is to provide quality hair services, excellent
+                customer care and a comfortable environment where every
+                customer feels special.
             </p>
         </section>
+
         <section class="contact" id="contact">
-            <h1>Contact Us</h1>
-            <p>+256 740 271 661</p>
-            <p>doris@gmail.com</p>
+            <h2>Contact Us</h2>
+            <p>Phone: <a href="tel:+256740415503">+256 740 415 503</a></p>
+            <p>Email: <a href="mailto:fssaazi46@gmail.com">faithlola@gmail.com</a></p>
+            <p>Location: <a href="https://www.google.com/maps/search/?api=1&query=Mengo+BBS+Telefayina" target="_blank"
+                    rel="noopener noreferrer">Mengo BBS Telefayina, Kampala</a></p>
         </section>
 
-        <div class="booking-modal" id="bookingModal">
+        <div class="booking-modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
             <div class="booking-content">
-                <button type="button" id="closeModal">✕</button>
-                <h2>Book an Appointment</h2>
+                <button type="button" id="closeModal" aria-label="Close booking form">✕</button>
 
-                <form id="bookingForm">
-                    <label for="customerName">Your Name</label>
-                    <input type="text" id="customerName" name="customerName" required>
+                <div id="bookingFormView">
+                    <h2 id="bookingTitle">Book an Appointment</h2>
 
-                    <label for="customerPhone">Phone Number</label>
-                    <input type="tel" id="customerPhone" name="customerPhone" required>
-                    <label for="service">Choose Service</label>
-                    <select id="service" required>
-                        <option value="">Select a service</option>
-                        <option value="Hair Styling">Hair Styling</option>
-                        <option value="Hair Treatment">Hair Treatment</option>
-                        <option value="Makeup">Makeup</option>
-                    </select>
+                    <form id="bookingForm">
+                        <label for="customerName">Your Name</label>
+                        <input type="text" id="customerName" name="customerName" autocomplete="name" required>
 
-                    <button type="submit">Confirm Booking</button>
-                </form>
+                        <label for="customerPhone">Phone Number</label>
+                        <input type="tel" id="customerPhone" name="customerPhone" inputmode="numeric" maxlength="10"
+                            pattern="07[0-9]{8}" title="Enter a 10-digit number starting with 07"
+                            placeholder="e.g. 0771234567" autocomplete="tel" required>
+                        <p id="networkDisplay" aria-live="polite"></p>
+
+                        <label for="service">Choose Service</label>
+                        <select id="service" required>
+                            <option value="">Select a hairstyle</option>
+                            <option value="French Curls">French Curls</option>
+                            <option value="Stitch Cornrows">Stitch Cornrows</option>
+                            <option value="Knotless Braids">Knotless Braids</option>
+                            <option value="Mini Braids">Mini Braids</option>
+                            <option value="Puff Cornrows">Puff Cornrows</option>
+                            <option value="Straight-Back Cornrows">Straight-Back Cornrows</option>
+                        </select>
+
+                        <label for="bookingDate">Preferred Date</label>
+                        <input type="date" id="bookingDate" required>
+
+                        <label for="bookingTime">Preferred Time</label>
+                        <input type="time" id="bookingTime" required>
+
+                        <button type="submit">Confirm Booking</button>
+                    </form>
+                </div>
+
+                <div id="bookingConfirmation" class="hidden" aria-live="polite"></div>
             </div>
         </div>
-        <div id="bookingConfirmation"></div>
-
     </main>
+
     <footer>
-        <p>&copy; 2026 Lola Beauty Saloon. All rights Reserved.</p>
-        <p>Nyabuto George</p>
+        <div class="footer-container">
+
+            <div class="footer-about">
+                <h2>LOLA BEAUTY SALON</h2>
+                <p>Beauty, care and confidence.</p>
+                <p>We are passionate about creating beautiful hairstyles that help you look beautiful and feel
+                    confident.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Phone: <a href="tel:+256740415503">+256 740 415 503</a></p>
+                <p>Email: <a href="mailto:fssaazi46@gmail.com">faithlola@gmail.com</a></p>
+                <p>Location: <a href="https://www.google.com/maps/search/?api=1&query=Mengo+BBS+Telefayina"
+                        target="_blank" rel="noopener noreferrer">Mengo BBS Telefayina, Kampala</a></p>
+                <p>
+                    WhatsApp:
+                    <a href="https://wa.me/256740415503" target="_blank" rel="noopener noreferrer">
+                        <img src="images/whatsaap.png" alt="" class="footer-whatsapp-icon">
+                        Chat with us
+                    </a>
+                </p>
+            </div>
+
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <a href="https://www.tiktok.com/@faithlorah" target="_blank" rel="noopener noreferrer">
+                    <img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="">
+                    TikTok
+                </a>
+                <p>Follow us for beautiful hairstyles and inspiration.</p>
+            </div>
+
+        </div>
+        <a href="#home" class="footer-top-link">Back to Top ↑</a>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Lola Beauty Salon. All rights reserved.</p>
+        </div>
     </footer>
+
+    <a href="https://wa.me/256740415503" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp">
+        <img src="images/whatsaap.png" alt="">
+        WhatsApp
+    </a>
+
+    <button type="button" id="backToTop" title="Back to top" aria-label="Back to top">↑</button>
 
     <script src="script.js"></script>
 </body>
 
 </html>
+
+<!-- <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="a6be0283-dfc7-4000-989d-53f4e6af20c8">
+        <input type="text" name="name" required>
+        <input type="email" name="email" required>
+        <textarea name="message" required></textarea>
+        <button type="submit">Submit</button>
+    </form> -->
